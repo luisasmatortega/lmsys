@@ -1,0 +1,12 @@
+package com.taller.gestionaprendizaje.dtos.responses;
+
+import com.taller.gestionaprendizaje.enums.CompetenceType;
+import lombok.Builder;
+
+@Builder
+public record NewCompetenceResponseDTO (
+        String competenceDescription,
+        CompetenceType competenceType,
+        String evidence
+){
+}
