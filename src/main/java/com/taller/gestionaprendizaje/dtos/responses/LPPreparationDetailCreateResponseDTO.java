@@ -1,0 +1,12 @@
+package com.taller.gestionaprendizaje.dtos.responses;
+
+import com.taller.gestionaprendizaje.enums.PreparationDetailType;
+import lombok.Builder;
+
+@Builder
+public record LPPreparationDetailCreateResponseDTO(
+        Long lessonPlanId,
+        PreparationDetailType preparationDetailType,
+        String content
+){
+}

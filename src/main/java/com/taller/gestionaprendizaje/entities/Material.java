@@ -31,10 +31,6 @@ public class Material extends BaseEntity {
     @Column(nullable = false, length = 100)
     private String name;
 
-    @Size(max = 50, message = "Category name is too long")
-    @Column(length = 50)
-    private String category;
-
     @Builder.Default
     @ManyToMany(mappedBy = "materials")
     private Set<LessonPlan> lessonPlans = new LinkedHashSet<>();

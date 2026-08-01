@@ -32,7 +32,7 @@ public class TeachingSequencePart extends BaseEntity{
     @Column(name = "teaching_sequence_part_type", nullable = false)
     private TeachingSequencePartType teachingSequencePartType;
 
-    @Min(value = 1)
+    @Min(value = 0)
     @Column(name = "sort_order")
     private Short sortOrder;
 

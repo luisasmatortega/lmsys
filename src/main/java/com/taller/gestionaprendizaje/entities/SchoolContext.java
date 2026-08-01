@@ -44,19 +44,4 @@ public class SchoolContext extends BaseEntity{
     @Size(max = 255, message = "El nombre del docente es demasiado largo")
     @Column(nullable = false)
     private String teacher;
-
-    @Builder.Default
-    @OneToMany(mappedBy = "schoolContext")
-    private Set<LessonPlan> lessonPlans = new LinkedHashSet<>();
-
-    public void addLessonPlan(LessonPlan lessonPlan){
-        if(lessonPlan != null && this.lessonPlans.add(lessonPlan)){
-            lessonPlan.setSchoolContext(this);
-        }
-    }
-    public void removeLessonPlan(LessonPlan lessonPlan){
-        if (lessonPlan != null && this.lessonPlans.remove(lessonPlan)){
-            lessonPlan.setSchoolContext(null);
-        }
-    }
 }

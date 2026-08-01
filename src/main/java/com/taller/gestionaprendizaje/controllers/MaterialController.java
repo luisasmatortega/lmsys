@@ -2,7 +2,7 @@ package com.taller.gestionaprendizaje.controllers;
 
 
 import com.taller.gestionaprendizaje.dtos.requests.MaterialCreateRequestDTO;
-import com.taller.gestionaprendizaje.dtos.responses.NewMaterialResponseDTO;
+import com.taller.gestionaprendizaje.dtos.responses.MaterialCreateResponseDTO;
 import com.taller.gestionaprendizaje.services.MaterialService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -19,7 +19,7 @@ public class MaterialController {
     private final MaterialService materialService;
 
     @PostMapping
-    private ResponseEntity<NewMaterialResponseDTO> createMaterial(
+    private ResponseEntity<MaterialCreateResponseDTO> createMaterial(
             @Valid @RequestBody MaterialCreateRequestDTO requestDTO
     ){
         return materialService.createMaterial(requestDTO);

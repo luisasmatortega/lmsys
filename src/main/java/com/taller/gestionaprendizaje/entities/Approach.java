@@ -16,22 +16,23 @@ import java.util.Set;
 @NoArgsConstructor
 @SuperBuilder
 public class Approach extends BaseEntity{
-    @NotBlank(message = "La descripción del enfoque es obligatoria")
+
     @Column(nullable = false, columnDefinition = "TEXT")
     private String description;
 
-    @NotBlank(message = "Los valores del enfoque son obligatorios")
-    @Column(name = "approach_values", nullable = false, columnDefinition = "TEXT")
-    private String approachValues;
 
-    @NotBlank(message = "El comportamiento observable es obligatorio")
-    @Column(name = "observable_behaviour", nullable = false, columnDefinition = "TEXT")
-    private String observableBehaviour;
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String name;
 
-//    @Builder.Default
-//    @OneToMany(mappedBy = "approach")
-//    private Set<LessonPlan> lessonPlans = new LinkedHashSet<>();
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "lesson_plan_id")
-    private LessonPlan lessonPlan;
+//    @NotBlank(message = "Los valores del enfoque son obligatorios")
+//    @Column(name = "approach_values", nullable = false, columnDefinition = "TEXT")
+//    private String approachValues;
+//
+//    @NotBlank(message = "El comportamiento observable es obligatorio")
+//    @Column(name = "observable_behaviour", nullable = false, columnDefinition = "TEXT")
+//    private String observableBehaviour;
+//
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    @JoinColumn(name = "lesson_plan_id")
+//    private LessonPlan lessonPlan;
 }

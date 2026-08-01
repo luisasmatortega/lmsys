@@ -12,9 +12,7 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -41,24 +39,12 @@ import java.util.Set;
 @SuperBuilder
 public class LessonPlan extends BaseEntity{
 
-    @NotNull(message = "El ciclo es obligatorio")
-    @Min(value = 1, message = "El ciclo mínimo es 1")
-    @Max(value = 8, message = "El ciclo máximo es 8")
-    @Column(name = "lesson_plan_cycle")
-    private Short lessonPlanCycle;
+    private Long sectionId;
 
-    @NotNull(message = "El grado es obligatorio")
-    @Column(name = "year_group")
-    private Short yearGroup;
+    private Long areaId;
 
-    @NotBlank(message = "La sección es obligatoria")
-    @Column(name = "class_form")
-    private String classForm;
+    private Long gradeLevelId;
 
-    @NotNull(message = "El número de unidad es obligatorio")
-    @Min(value = 1)
-    @Max(value = 8)
-    private Short unit;
 
     @NotNull(message = "El número de sesión es obligatorio")
     @Min(value = 1)
@@ -75,26 +61,13 @@ public class LessonPlan extends BaseEntity{
     @Column(name = "lesson_plan_date", nullable = false)
     private LocalDate lessonPlanDate;
 
-    @NotNull(message = "El contexto escolar es obligatorio")
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "school_context_id")
-    private SchoolContext schoolContext;
-
-    @OneToMany(mappedBy = "lessonPlan", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Approach> approaches = new LinkedHashSet<>();
-
-    @OneToMany(mappedBy = "lessonPlan", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<LearningObjective> learningObjectives = new LinkedHashSet<>();
-
-    @OneToMany(mappedBy = "lessonPlan", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<LessonPlanCompetence> lessonPlanCompetences = new LinkedHashSet<>();
 
     @OneToMany(mappedBy = "lessonPlan", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("sortOrder ASC")
     private Set<TeachingSequencePart> teachingSequenceParts = new LinkedHashSet<>();
 
     @OneToMany(mappedBy = "lessonPlan", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<LessonPlanPreparationDetail> lessonPlanPreparationDetails = new LinkedHashSet<>();
+    private Set<LPPreparationDetail> lessonPlanPreparationDetails = new LinkedHashSet<>();
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
@@ -120,25 +93,7 @@ public class LessonPlan extends BaseEntity{
     // --- RELATIONSHIP HELPERS ---
 
     // 1. Objetivos de Aprendizaje
-    public void addLearningObjective(LearningObjective objective) {
-        if (objective != null && this.learningObjectives.add(objective)) {
-            objective.setLessonPlan(this);
-        }
-    }
 
-    // 2. Competencias de la Sesión
-    public void addLessonPlanCompetence(LessonPlanCompetence competence) {
-        if (competence != null && this.lessonPlanCompetences.add(competence)) {
-            competence.setLessonPlan(this);
-        }
-    }
-
-    // 3. Secuencia Didáctica (Inicio, Desarrollo, Cierre)
-    public void addTeachingSequencePart(TeachingSequencePart part) {
-        if (part != null && this.teachingSequenceParts.add(part)) {
-            part.setLessonPlan(this);
-        }
-    }
 
     // 4. Materiales (Many-to-Many bidireccional)
     public void addMaterial(Material material) {

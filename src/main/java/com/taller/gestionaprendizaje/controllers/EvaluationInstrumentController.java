@@ -1,7 +1,7 @@
 package com.taller.gestionaprendizaje.controllers;
 
 import com.taller.gestionaprendizaje.dtos.requests.EvaluationInstrumentCreateRequestDTO;
-import com.taller.gestionaprendizaje.dtos.responses.NewEvaluationInstrumentResponseDTO;
+import com.taller.gestionaprendizaje.dtos.responses.EvaluationInstrumentCreateResponseDTO;
 import com.taller.gestionaprendizaje.services.EvaluationInstrumentService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -18,7 +18,7 @@ public class EvaluationInstrumentController {
     private final EvaluationInstrumentService evaluationInstrumentService;
 
     @PostMapping
-    public ResponseEntity<NewEvaluationInstrumentResponseDTO> createCompetence(
+    public ResponseEntity<EvaluationInstrumentCreateResponseDTO> createCompetence(
             @Valid @RequestBody EvaluationInstrumentCreateRequestDTO requestDTO
     ){
         return evaluationInstrumentService.createEvaluationInstrument(requestDTO);

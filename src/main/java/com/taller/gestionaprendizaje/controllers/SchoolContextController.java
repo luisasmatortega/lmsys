@@ -1,7 +1,7 @@
 package com.taller.gestionaprendizaje.controllers;
 
 import com.taller.gestionaprendizaje.dtos.requests.SchoolContextCreateRequestDTO;
-import com.taller.gestionaprendizaje.dtos.responses.NewSchoolContextResponseDTO;
+import com.taller.gestionaprendizaje.dtos.responses.SchoolContextCreateResponseDTO;
 import com.taller.gestionaprendizaje.services.SchoolContextService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -18,7 +18,7 @@ public class SchoolContextController {
     private final SchoolContextService schoolContextService;
 
     @PostMapping
-    public ResponseEntity<NewSchoolContextResponseDTO> createNewSchoolContext(
+    public ResponseEntity<SchoolContextCreateResponseDTO> createNewSchoolContext(
             @Valid @RequestBody SchoolContextCreateRequestDTO requestDTO
             ){
         return schoolContextService.createSchoolContext(requestDTO);

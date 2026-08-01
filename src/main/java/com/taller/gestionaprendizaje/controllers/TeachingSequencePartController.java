@@ -3,7 +3,7 @@ package com.taller.gestionaprendizaje.controllers;
 
 
 import com.taller.gestionaprendizaje.dtos.requests.TeachingSequencePartCreateRequestDTO;
-import com.taller.gestionaprendizaje.dtos.responses.NewTeachingSequencePartResponseDTO;
+import com.taller.gestionaprendizaje.dtos.responses.TeachingSequencePartCreateResponseDTO;
 import com.taller.gestionaprendizaje.services.TeachingSequencePartService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -22,7 +22,7 @@ public class TeachingSequencePartController {
     private final TeachingSequencePartService teachingSequencePartService;
 
     @PostMapping
-    private ResponseEntity<NewTeachingSequencePartResponseDTO> createMaterial(
+    private ResponseEntity<TeachingSequencePartCreateResponseDTO> createMaterial(
             @Valid @RequestBody TeachingSequencePartCreateRequestDTO requestDTO
     ){
         return teachingSequencePartService.createTeachingSequencePart(requestDTO);

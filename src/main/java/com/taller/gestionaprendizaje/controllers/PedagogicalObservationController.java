@@ -1,7 +1,7 @@
 package com.taller.gestionaprendizaje.controllers;
 
 import com.taller.gestionaprendizaje.dtos.requests.PedagogicalObservationCreateRequestDTO;
-import com.taller.gestionaprendizaje.entities.PedagogicalObservation;
+import com.taller.gestionaprendizaje.dtos.responses.PedagogicalObservationCreateResponseDTO;
 import com.taller.gestionaprendizaje.services.PedagogicalObservationService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -18,7 +18,7 @@ public class PedagogicalObservationController {
     private final PedagogicalObservationService pedagogicalObservationService;
 
     @PostMapping
-    private ResponseEntity<NewPedagogicalObservationResponseDTO> createPedagogicalObservation(
+    private ResponseEntity<PedagogicalObservationCreateResponseDTO> createPedagogicalObservation(
             @Valid @RequestBody PedagogicalObservationCreateRequestDTO requestDTO
     ){
         return pedagogicalObservationService.createPedagogicalObservation(requestDTO);

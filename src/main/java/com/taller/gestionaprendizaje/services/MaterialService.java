@@ -1,11 +1,17 @@
 package com.taller.gestionaprendizaje.services;
 
-import com.taller.gestionaprendizaje.dtos.requests.LessonPlanMaterialsRequestDTO;
+import com.taller.gestionaprendizaje.dtos.requests.LPMaterialsRequestDTO;
 import com.taller.gestionaprendizaje.dtos.requests.MaterialCreateRequestDTO;
-import com.taller.gestionaprendizaje.dtos.responses.LessonPlanMaterialsResponseDTO;
-import com.taller.gestionaprendizaje.dtos.responses.NewMaterialResponseDTO;
+import com.taller.gestionaprendizaje.dtos.requests.aggregated.NestedLPMaterialCreateRequestDTO;
+import com.taller.gestionaprendizaje.dtos.responses.LPMaterialsResponseDTO;
+import com.taller.gestionaprendizaje.dtos.responses.LPMaterialCreateResponseDTO;
+import com.taller.gestionaprendizaje.dtos.responses.MaterialCreateResponseDTO;
+import com.taller.gestionaprendizaje.dtos.responses.MaterialResponseDTO;
 import com.taller.gestionaprendizaje.entities.LessonPlan;
+import com.taller.gestionaprendizaje.entities.LPMaterial;
 import com.taller.gestionaprendizaje.entities.Material;
+import com.taller.gestionaprendizaje.exports.word.dto.LPMaterialsDTO;
+import com.taller.gestionaprendizaje.repositories.LessonPlanMaterialRepository;
 import com.taller.gestionaprendizaje.repositories.LessonPlanRepository;
 import com.taller.gestionaprendizaje.repositories.MaterialRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -25,50 +31,61 @@ import java.util.stream.Collectors;
 public class MaterialService {
     private final MaterialRepository materialRepository;
     private final LessonPlanRepository lessonPlanRepository;
+    private final LessonPlanMaterialRepository lessonPlanMaterialRepository;
 
-    public ResponseEntity<NewMaterialResponseDTO> createMaterial(@Valid MaterialCreateRequestDTO requestDTO) {
+
+    // ==========================================
+    // Basic CRUD Operations
+    // ==========================================
+    public ResponseEntity<MaterialCreateResponseDTO> createMaterial(@Valid MaterialCreateRequestDTO requestDTO) {
 
         Material material = Material.builder()
                 .name(requestDTO.name())
-                .category(requestDTO.category())
                 .build();
 
         Material savedMaterial = materialRepository.save(material);
 
-        NewMaterialResponseDTO responseDTO = NewMaterialResponseDTO.builder()
+        MaterialCreateResponseDTO responseDTO = MaterialCreateResponseDTO.builder()
                 .name(savedMaterial.getName())
-                .category(savedMaterial.getCategory())
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
     }
 
+
+
+    // ==========================================
+    // Document Generation Handlers
+    // ==========================================
+
+
+
+    // ==========================================
+    // Aggregation Workflow Handlers
+    // ==========================================
     @Transactional
-    public ResponseEntity<LessonPlanMaterialsResponseDTO> assignMaterialsToLessonPlan(
-            @Valid LessonPlanMaterialsRequestDTO requestDTO
+    public void createAll(
+            LessonPlan lessonPlan,
+            List<NestedLPMaterialCreateRequestDTO> requests
     ) {
-        LessonPlan lessonPlan = lessonPlanRepository.findById(requestDTO.lessonPlanId())
-                .orElseThrow(() -> new EntityNotFoundException("Lesson plan not found"));
+        List<LPMaterial> rows = requests.stream()
+                .map(dto -> {
+                    Material material = materialRepository.findById(dto.materialId())
+                            .orElseThrow(() -> new EntityNotFoundException(
+                                    "Material no encontrado: id=" + dto.materialId()));
 
-        List<Material> materialList = materialRepository.findAllById(requestDTO.materialsId());
+                    return LPMaterial.builder()
+                            .lessonPlan(lessonPlan)
+                            .material(material)
+                            .selected(dto.isSelected())
+                            .quantity(dto.quantity())
+                            .notes(dto.notes())
+                            .build();
+                })
+                .collect(Collectors.toList());
 
-        lessonPlan.getMaterials().clear();
-        materialList.forEach(lessonPlan::addMaterial);
-
-        lessonPlanRepository.save(lessonPlan);
-
-        Set<NewMaterialResponseDTO> newMaterialResponseDTOS = lessonPlan.getMaterials().stream()
-                .map(material -> new NewMaterialResponseDTO(
-                        material.getName(),
-                        material.getCategory()
-                )).collect(Collectors.toSet());
-
-        LessonPlanMaterialsResponseDTO lessonPlanMaterialsResponseDTO =
-                LessonPlanMaterialsResponseDTO.builder()
-                        .lessonPlanId(requestDTO.lessonPlanId())
-                        .assignedMaterials(newMaterialResponseDTOS)
-                        .build();
-
-        return ResponseEntity.status(HttpStatus.OK).body(lessonPlanMaterialsResponseDTO);
+        lessonPlanMaterialRepository.saveAll(rows);
     }
+
+
 }

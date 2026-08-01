@@ -7,11 +7,9 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 @SpringBootApplication
 @EnableJpaAuditing
 public class GestionaprendizajeApplication {
-
 	public static void main(String[] args) {
 		SpringApplication.run(GestionaprendizajeApplication.class, args);
 	}
-
 
 }
 
